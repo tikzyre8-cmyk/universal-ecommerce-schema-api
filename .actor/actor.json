@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "universal-ecommerce-schema-api",
+  "title": "Universal E-Commerce Schema & Product API (JSON-LD, OG & MCP)",
+  "description": "Zero-browser Universal E-Commerce Product Schema Extractor in 128 MB RAM. Parses JSON-LD (Product, ProductGroup, Offer, AggregateOffer, AggregateRating, @graph), OpenGraph product tags, Microdata, and store sitemaps into one clean normalized JSON schema.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "categories": ["ECOMMERCE", "AI", "DEVELOPER_TOOLS"],
+  "meta": {
+    "templateId": "ts-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "title": "Universal E-Commerce Schema & Product API Input",
+  "description": "Extract clean, normalized product JSON (price, currency, availability, brand, SKU, GTIN, MPN, ratings, category, images, description) from any e-commerce store via JSON-LD, OpenGraph, Microdata, or sitemap.xml discovery in 128 MB RAM.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Product or Store URLs",
+      "type": "array",
+      "description": "One or more product page URLs (or store root / sitemap.xml URLs when Sitemap Discovery is enabled). Automatically normalized and deduplicated.",
+      "editor": "stringList",
+      "prefill": [
+        "https://woocommerce.com/products/woocommerce-subscriptions/",
+        "https://mountaincrestgardens.com/gasteraloe-flow/",
+        "https://www.ifixit.com/products/pro-tech-toolkit",
+        "https://www.adafruit.com/product/4295",
+        "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/"
+      ],
+      "default": [
+        "https://woocommerce.com/products/woocommerce-subscriptions/",
+        "https://mountaincrestgardens.com/gasteraloe-flow/",
+        "https://www.ifixit.com/products/pro-tech-toolkit",
+        "https://www.adafruit.com/product/4295",
+        "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/"
+      ],
+      "sectionCaption": "1. Target Product URLs & Sitemap Discovery",
+      "sectionDescription": "Pass individual or batch product URLs, or enable optional sitemap.xml discovery from a store domain."
+    },
+    "url": {
+      "title": "Single Product or Store URL (Optional Shorthand)",
+      "type": "string",
+      "description": "Optional single URL shorthand (handy for single-product MCP tool calls from Claude, Cursor, or n8n). Overrides default urls when provided alone.",
+      "editor": "textfield"
+    },
+    "discoverFromSitemap": {
+      "title": "Discover Product URLs via sitemap.xml",
+      "type": "boolean",
+      "description": "When enabled, probes each target domain's robots.txt and e-commerce sitemaps (sitemap.xml, sitemap_products_1.xml, product-sitemap.xml, xmlsitemap.php) to discover product pages automatically up to maxProducts.",
+      "default": false
+    },
+    "maxProducts": {
+      "title": "Max Products (Cost Cap)",
+      "type": "integer",
+      "description": "Maximum number of URLs/products to process. Acts as a strict Pay-Per-Event spending cap ($0.0015 / parsed product).",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "productUrlPattern": {
+      "title": "Optional Sitemap Product URL Filter",
+      "type": "string",
+      "description": "Optional substring or regex pattern (e.g. '/products/' or '/product/') to filter discovered sitemap URLs before fetching product pages.",
+      "editor": "textfield"
+    },
+    "includeImages": {
+      "title": "Include All Product Images",
+      "type": "boolean",
+      "description": "Include deduplicated images[] array on each output item. Disable for ultra-compact MCP/LLM payloads.",
+      "default": true,
+      "sectionCaption": "2. Normalization & Performance Controls",
+      "sectionDescription": "Control payload compactness, description truncation, concurrency, and strict HTTP timeouts."
+    },
+    "includeDescription": {
+      "title": "Include Clean Product Description",
+      "type": "boolean",
+      "description": "Strip HTML tags and decode entities into a clean plain-text description.",
+      "default": true
+    },
+    "maxDescriptionChars": {
+      "title": "Max Description Characters (0 = Unlimited)",
+      "type": "integer",
+      "description": "Truncate long product descriptions cleanly at word boundaries (0 = keep full description).",
+      "default": 1200,
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "concurrency": {
+      "title": "HTTP Concurrency",
+      "type": "integer",
+      "description": "Maximum number of HTTP requests executed in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "Strict HTTP timeout per request in milliseconds.",
+      "default": 12000,
+      "minimum": 2000,
+      "maximum": 30000
+    }
+  },
+  "required": []
+}

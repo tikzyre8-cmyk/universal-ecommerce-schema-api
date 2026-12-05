@@ -1,0 +1,78 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "title": "Requested URL" },
+      "canonicalUrl": { "type": ["string", "null"], "title": "Canonical URL" },
+      "platformHint": { "type": ["string", "null"], "title": "Platform Hint" },
+      "name": { "type": ["string", "null"], "title": "Product Name" },
+      "brand": { "type": ["string", "null"], "title": "Brand" },
+      "sku": { "type": ["string", "null"], "title": "SKU" },
+      "gtin": { "type": ["string", "null"], "title": "GTIN / UPC / EAN" },
+      "mpn": { "type": ["string", "null"], "title": "MPN" },
+      "price": { "type": ["number", "null"], "title": "Price" },
+      "currency": { "type": ["string", "null"], "title": "Currency" },
+      "availability": { "type": ["string", "null"], "title": "Availability" },
+      "condition": { "type": ["string", "null"], "title": "Condition" },
+      "ratingValue": { "type": ["number", "null"], "title": "Rating Value" },
+      "reviewCount": { "type": ["integer", "null"], "title": "Review Count" },
+      "category": { "type": ["string", "null"], "title": "Category" },
+      "images": { "type": "array", "title": "Images" },
+      "description": { "type": ["string", "null"], "title": "Description" },
+      "extractionSource": { "type": ["string", "null"], "title": "Extraction Source" },
+      "finalUrl": { "type": "string", "title": "Final URL" },
+      "ok": { "type": "boolean", "title": "Parsed OK" },
+      "isProduct": { "type": "boolean", "title": "Is Product Page" },
+      "statusCode": { "type": ["integer", "null"], "title": "HTTP Status" },
+      "redirected": { "type": "boolean", "title": "Redirected" },
+      "redirectHops": { "type": "integer", "title": "Redirect Hops" },
+      "skippedReason": { "type": ["string", "null"], "title": "Skipped Reason" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "responseTimeMs": { "type": "integer", "title": "Response Time (ms)" },
+      "extractedAt": { "type": "string", "title": "Extracted At" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Extracted Product Schemas",
+      "transformation": {
+        "fields": [
+          "name",
+          "brand",
+          "price",
+          "currency",
+          "availability",
+          "sku",
+          "gtin",
+          "ratingValue",
+          "reviewCount",
+          "platformHint",
+          "extractionSource",
+          "ok",
+          "statusCode",
+          "canonicalUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "name": { "label": "Product Name", "format": "text" },
+          "brand": { "label": "Brand", "format": "text" },
+          "price": { "label": "Price", "format": "number" },
+          "currency": { "label": "Currency", "format": "text" },
+          "availability": { "label": "Availability", "format": "text" },
+          "sku": { "label": "SKU", "format": "text" },
+          "gtin": { "label": "GTIN", "format": "text" },
+          "ratingValue": { "label": "Rating", "format": "number" },
+          "reviewCount": { "label": "Reviews", "format": "number" },
+          "platformHint": { "label": "Platform", "format": "text" },
+          "extractionSource": { "label": "Source", "format": "text" },
+          "ok": { "label": "OK", "format": "boolean" },
+          "statusCode": { "label": "Status", "format": "number" },
+          "canonicalUrl": { "label": "Canonical URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
