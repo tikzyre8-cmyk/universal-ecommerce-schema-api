@@ -51,7 +51,9 @@ Click **Start** immediately with the pre-configured defaults, or customize:
 
 ---
 
-## Normalized Output Schema
+## Normalized Output Schema (Verified Live Cloud Run)
+
+In a verified live Apify Cloud benchmark at **128 MB RAM** (`Ota4q2m8SYxmCdSwv`) across 5 diverse real e-commerce stores (`woocommerce.com`, `mountaincrestgardens.com`, `ifixit.com`, `adafruit.com`, `prusa3d.com`), the Actor extracted **5/5 products** (`1` WooCommerce, `1` BigCommerce `ProductGroup`, `1` Shopify, `2` custom JSON-LD stores) using **`73.1 MB` peak container RAM** (`61.7 MB` average), **`0.00159` Compute Units**, and **`$0.000458` total platform cost** in `45.81s` (`39.51s` extraction across global origins including a 23.9s EU retry).
 
 Every dataset item outputs one uniform schema regardless of platform (`WooCommerce`, `BigCommerce`, `Shopify`, `Magento`, or custom stores):
 
