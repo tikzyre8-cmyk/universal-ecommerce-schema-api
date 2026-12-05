@@ -9,10 +9,8 @@ export class InputValidationError extends Error {
 
 export const DEFAULT_SEED_URLS: readonly string[] = [
   'https://woocommerce.com/products/woocommerce-subscriptions/',
-  'https://mountaincrestgardens.com/gasteraloe-flow/',
   'https://www.ifixit.com/products/pro-tech-toolkit',
   'https://www.adafruit.com/product/4295',
-  'https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/',
 ];
 
 const BLOCKED_ASSET_EXTENSIONS = new Set([
@@ -179,7 +177,7 @@ export function validateInput(
     input.includeDescription === undefined ? true : Boolean(input.includeDescription);
   const maxDescriptionChars =
     parseOptionalInt(input.maxDescriptionChars, 'maxDescriptionChars', 0, 50000) ?? 1200;
-  const concurrency = parseOptionalInt(input.concurrency, 'concurrency', 1, 20) ?? 5;
+  const concurrency = parseOptionalInt(input.concurrency, 'concurrency', 1, 15) ?? 3;
   const timeoutMs = parseOptionalInt(input.timeoutMs, 'timeoutMs', 2000, 30000) ?? 12000;
 
   if (input.url !== undefined && typeof input.url !== 'string') {
@@ -219,6 +217,8 @@ export function validateInput(
     rawCandidates.push(...explicitStartUrls);
   } else if (explicitStartUrls.length > 0 && (explicitUrls.length === 0 || urlsAreSchemaDefaults)) {
     rawCandidates.push(...explicitStartUrls);
+  } else if (input.urls === undefined && input.startUrls === undefined) {
+    rawCandidates.push(...DEFAULT_SEED_URLS);
   } else {
     rawCandidates.push(...explicitUrls);
   }

@@ -4,7 +4,7 @@ Extract **clean, normalized product JSON** (`name`, `brand`, `sku`, `gtin`, `mpn
 
 Priced at **\$1.50 per 1,000 parsed products** (`$0.0015 / product`, **\$0 start fee**), built by **Apex Automation Labs** for **cross-platform price intelligence**, **catalog normalization**, **n8n / Make.com automations**, and **AI Agents via Apify MCP**.
 
-### Verified Apify Cloud Benchmarks (128 MB RAM)
+## Verified Apify Cloud Benchmarks (128 MB RAM)
 - **Fast Batch Run (`pwcNW5aVXyuWuXBni`, 3 global product URLs):** Completed in **2.91s total** (**392 ms** extraction time) using **39.7 MB peak RAM** (`23.5 MB` average) and **`0.0001012` Compute Units** (`~0.0337 CU / 1,000 URLs`).
 - **Diverse 5-Store Run (`Ota4q2m8SYxmCdSwv`, WooCommerce + BigCommerce `ProductGroup` + Shopify + 2 custom stores):** Extracted **5/5 products** using **73.1 MB peak RAM** (`61.7 MB` average), **`0.00159` Compute Units**, and **\$0.000458** platform cost (**93.9%–99%+ net compute margin**).
 
@@ -42,17 +42,15 @@ Click **Start** immediately using the built-in defaults, or customize:
 {
   "urls": [
     "https://woocommerce.com/products/woocommerce-subscriptions/",
-    "https://mountaincrestgardens.com/gasteraloe-flow/",
     "https://www.ifixit.com/products/pro-tech-toolkit",
-    "https://www.adafruit.com/product/4295",
-    "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/"
+    "https://www.adafruit.com/product/4295"
   ],
   "discoverFromSitemap": false,
   "maxProducts": 25,
   "includeImages": true,
   "includeDescription": true,
   "maxDescriptionChars": 1200,
-  "concurrency": 5,
+  "concurrency": 3,
   "timeoutMs": 12000
 }
 ```
@@ -160,8 +158,8 @@ Import-ready workflow JSON is available in [`distribution/n8n_workflow.json`](ht
 {
   "urls": [
     "https://woocommerce.com/products/woocommerce-subscriptions/",
-    "https://mountaincrestgardens.com/gasteraloe-flow/",
-    "https://www.ifixit.com/products/pro-tech-toolkit"
+    "https://www.ifixit.com/products/pro-tech-toolkit",
+    "https://www.adafruit.com/product/4295"
   ],
   "maxProducts": 25
 }
@@ -195,13 +193,13 @@ It works across **Shopify**, **WooCommerce**, **BigCommerce**, **Magento**, **Sq
 The JSON-LD parser recursively unwraps `@graph` arrays, resolves `@id` brand references, reads `ProductGroup.hasVariant` prices, and extracts `UnitPriceSpecification.price` when `Offer.price` is nested inside `priceSpecification`.
 
 **3. Are 404 pages or non-product blog/category URLs charged?**  
-No. The `product-parsed` event (`\$0.0015`) is only charged when `ok: true` and `isProduct: true` (valid product schema detected). Invalid or non-product URLs appear in the dataset at **\$0.00 charge**.
+No. The `product-parsed` event (`$0.0015`) is only charged when `ok: true` and `isProduct: true` (valid product schema detected). Invalid or non-product URLs appear in the dataset at **\$0.00 charge**.
 
 **4. Can it discover product URLs automatically when I only have the store homepage?**  
 Yes. Set `discoverFromSitemap: true` (optionally with `productUrlPattern`, e.g. `"/products/"`) and the Actor probes `robots.txt` plus common sitemaps (`sitemap_products_1.xml`, `product-sitemap.xml`, `xmlsitemap.php`, `sitemap.xml`).
 
 **5. When should I use the dedicated Shopify scraper instead of this universal schema scraper?**  
-If you specifically want Shopify's `/products.json` and `/collections/{handle}/products.json` full variant SKUs and `compare_at_price` arrays at `\$1.00 / 1k products`, use our [Shopify Public Catalog & Price Monitor](https://apify.com/deliberate_gratitude_shj/shopify-catalog-monitor); for multi-platform stores (`WooCommerce`, `BigCommerce`, `Magento`, custom JSON-LD), use this Actor.
+If you specifically want Shopify's `/products.json` and `/collections/{handle}/products.json` full variant SKUs and `compare_at_price` arrays at `$1.00 / 1k products`, use our [Shopify Public Catalog & Price Monitor](https://apify.com/deliberate_gratitude_shj/shopify-catalog-monitor); for multi-platform stores (`WooCommerce`, `BigCommerce`, `Magento`, custom JSON-LD), use this Actor.
 
 ---
 

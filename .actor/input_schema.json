@@ -11,17 +11,13 @@
       "editor": "stringList",
       "prefill": [
         "https://woocommerce.com/products/woocommerce-subscriptions/",
-        "https://mountaincrestgardens.com/gasteraloe-flow/",
         "https://www.ifixit.com/products/pro-tech-toolkit",
-        "https://www.adafruit.com/product/4295",
-        "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/"
+        "https://www.adafruit.com/product/4295"
       ],
       "default": [
         "https://woocommerce.com/products/woocommerce-subscriptions/",
-        "https://mountaincrestgardens.com/gasteraloe-flow/",
         "https://www.ifixit.com/products/pro-tech-toolkit",
-        "https://www.adafruit.com/product/4295",
-        "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/"
+        "https://www.adafruit.com/product/4295"
       ],
       "sectionCaption": "1. Target Product URLs & Sitemap Discovery",
       "sectionDescription": "Pass individual or batch product URLs, or enable optional sitemap.xml discovery from a store domain."
@@ -79,9 +75,9 @@
       "title": "HTTP Concurrency",
       "type": "integer",
       "description": "Maximum number of HTTP requests executed in parallel.",
-      "default": 5,
+      "default": 3,
       "minimum": 1,
-      "maximum": 20
+      "maximum": 15
     },
     "timeoutMs": {
       "title": "Per-Request Timeout (ms)",

@@ -15,17 +15,20 @@ test('validateInput & normalizeTargetUrl handle defaults, single url override, a
   assert.equal(normalizeTargetUrl('adafruit.com/product/4295#specs'), 'https://adafruit.com/product/4295');
 
   const defaults = validateInput({});
+  assert.equal(defaults.seedUrls.length, 3);
   assert.equal(defaults.maxProducts, 25);
+  assert.equal(defaults.concurrency, 3);
   assert.equal(defaults.discoverFromSitemap, false);
+
+  const explicitEmpty = validateInput({ urls: [] });
+  assert.equal(explicitEmpty.seedUrls.length, 0);
 
   const singleOverride = validateInput({
     url: 'https://www.adafruit.com/product/4295',
     urls: [
       'https://woocommerce.com/products/woocommerce-subscriptions/',
-      'https://mountaincrestgardens.com/gasteraloe-flow/',
       'https://www.ifixit.com/products/pro-tech-toolkit',
       'https://www.adafruit.com/product/4295',
-      'https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/',
     ],
   });
   assert.deepEqual(singleOverride.seedUrls, ['https://www.adafruit.com/product/4295']);

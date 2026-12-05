@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Run Summary & Diagnostics Key-Value Store Schema",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Structured extraction summary including parsed products, platform breakdown, extraction sources, and timing metrics.",
+      "keyPrefix": "RUN_SUMMARY",
+      "contentTypes": ["application/json"]
+    }
+  }
+}
